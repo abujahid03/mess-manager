@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10251e">
+  <title>Smart Mess Manager</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div><p class="eyebrow">SMART MESS MANAGER</p><h1>মেস ম্যানেজার</h1><p class="sub">সহজে হিসাব রাখুন, মাস শেষে রিপোর্ট নিন</p></div>
+  <span class="creator">Created by <b>Abujahid</b></span>
+</header>
+<main>
+  <section class="stats">
+    <article><span>মোট বাজার খরচ</span><strong id="totalMarket">৳০</strong></article>
+    <article><span>মোট মিল</span><strong id="totalMeals">০</strong></article>
+    <article><span>বর্তমান মিল রেট</span><strong id="mealRate">৳০.০০</strong></article>
+    <article><span>মোট জমা</span><strong id="totalDeposit">৳০</strong></article>
+  </section>
+
+  <section class="panel">
+    <div class="section-head"><h2>মেম্বার ব্যবস্থাপনা</h2></div>
+    <form id="memberForm" class="inline-form">
+      <input id="memberName" placeholder="মেম্বারের নাম" maxlength="60" required>
+      <button type="submit">＋ মেম্বার যুক্ত করুন</button>
+    </form>
+    <div id="memberList" class="member-list"></div>
+  </section>
+
+  <section class="two-col">
+    
+    <section class="panel">
+      <h2>টাকা জমা</h2>
+      <form id="depositForm" class="stack-form">
+        <label>মেম্বার<select id="depositMember" required></select></label>
+        <label>জমার তারিখ<input id="depositDate" type="date" required></label>
+        <label>টাকার পরিমাণ (৳)<input id="depositAmount" type="number" min="1" step="0.01" placeholder="যেমন ১০০০" required></label>
+        <label>বিবরণ (ঐচ্ছিক)<input id="depositNote" placeholder="যেমন মাসের বাজার"></label>
+        <button type="submit">জমা সংরক্ষণ</button>
+      </form>
+      <div id="depositList" class="records"></div>
+    </section>
+    <section class="panel">
+      <h2>মিল এন্ট্রি</h2>
+      <form id="mealForm" class="stack-form">
+        <label>মেম্বার<select id="mealMember" required></select></label>
+        <label>তারিখ<input id="mealDate" type="date" required></label>
+        <label>মিল সংখ্যা<input id="mealCount" type="number" min="0.5" step="0.5" value="1" required></label>
+        <button type="submit">মিল সংরক্ষণ</button>
+      </form>
+      <div id="mealList" class="records"></div>
+    </section>
+    <section class="panel">
+    <h2>বাজার / খরচের হিসাব</h2>
+    <form id="marketForm" class="inline-form">
+      <input id="marketDate" type="date" required>
+      <input id="marketTitle" placeholder="কী কেনা হয়েছে?" required>
+      <input id="marketAmount" type="number" min="1" step="0.01" placeholder="টাকা" required>
+      <button type="submit">খরচ যোগ করুন</button>
+    </form>
+    <div id="marketList" class="records"></div>
+  </section>
+  </section>
+
+  <section class="panel report-panel">
+    <div><h2>মাসিক রিপোর্ট</h2><p class="muted">নির্বাচিত মাসের বাজার, মিল ও সদস্যভিত্তিক জমার হিসাব PDF হিসেবে সংরক্ষণ করুন।</p></div>
+    <div class="inline-form">
+      <input id="reportMonth" type="month">
+      <button id="pdfBtn" type="button">মাসিক PDF </button>
+      
+    </div>
+  </section>
+  <h2 class="foot">Smart Mess Manager · Created by Abujahid</h2>
+</main>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
